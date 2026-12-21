@@ -27,7 +27,7 @@ global:
   mongoDatabase: streamingapp
   jwtSecret: change-me-in-helm-values-or-use-an-external-secret
   clientUrl: http://streaming-app.local
-  awsRegion: ap-south-1
+  awsRegion: ap-southeast-2
   awsS3Bucket: ""
   awsCdnUrl: ""
 
@@ -68,4 +68,3 @@ ingress:
   className: alb
   host: streaming-app.example.com
   annotations: {}
-

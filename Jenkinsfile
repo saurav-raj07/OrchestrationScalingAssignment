@@ -2,8 +2,8 @@ pipeline {
   agent any
   options { timestamps(); disableConcurrentBuilds(); buildDiscarder(logRotator(numToKeepStr: '10')) }
   parameters {
-    string(name: 'AWS_REGION', defaultValue: 'ap-south-1', description: 'AWS region containing ECR and EKS')
-    string(name: 'ECR_REGISTRY', defaultValue: '', description: 'Account registry, for example 123456789012.dkr.ecr.ap-south-1.amazonaws.com')
+    string(name: 'AWS_REGION', defaultValue: 'ap-southeast-2', description: 'AWS region containing ECR and EKS')
+    string(name: 'ECR_REGISTRY', defaultValue: '', description: 'Account registry, for example 664683969939.dkr.ecr.ap-southeast-2.amazonaws.com')
     string(name: 'EKS_CLUSTER', defaultValue: '', description: 'EKS cluster name for deployment')
     string(name: 'HELM_RELEASE', defaultValue: 'streaming', description: 'Helm release name')
     booleanParam(name: 'DEPLOY_TO_EKS', defaultValue: false, description: 'Deploy after pushing images')

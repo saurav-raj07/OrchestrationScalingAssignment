@@ -27,7 +27,7 @@ JWT_SECRET=changeme
 CLIENT_URLS=http://localhost:3000
 AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
-AWS_REGION=ap-south-1
+AWS_REGION=ap-southeast-2
 AWS_S3_BUCKET=
 ```
 
@@ -39,7 +39,7 @@ JWT_SECRET=changeme
 CLIENT_URLS=http://localhost:3000
 AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
-AWS_REGION=ap-south-1
+AWS_REGION=ap-southeast-2
 AWS_S3_BUCKET=
 AWS_CDN_URL=
 STREAMING_PUBLIC_URL=http://localhost:3002
@@ -53,7 +53,7 @@ JWT_SECRET=changeme
 CLIENT_URLS=http://localhost:3000
 AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
-AWS_REGION=ap-south-1
+AWS_REGION=ap-southeast-2
 AWS_S3_BUCKET=
 ```
 

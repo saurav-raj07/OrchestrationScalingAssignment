@@ -24,13 +24,13 @@ Install and configure the AWS CLI, Docker, `kubectl`, `helm`, and `eksctl`. Use 
 
 ```bash
 aws sts get-caller-identity
-aws configure set region ap-south-1
+aws configure set region ap-southeast-2
 ```
 
 Create the five ECR repositories:
 
 ```bash
-AWS_REGION=ap-south-1 ./infra/scripts/create-ecr-repositories.sh
+AWS_REGION=ap-southeast-2 ./infra/scripts/create-ecr-repositories.sh
 ```
 
 The Jenkins credential ID expected by the pipeline is `aws-jenkins`; store it in Jenkins Credentials rather than in the Jenkinsfile.
@@ -41,7 +41,7 @@ Review `infra/scripts/create-eks-cluster.yaml`, especially region, Kubernetes ve
 
 ```bash
 eksctl create cluster -f infra/scripts/create-eks-cluster.yaml
-aws eks update-kubeconfig --region ap-south-1 --name streaming-app
+aws eks update-kubeconfig --region ap-southeast-2 --name streaming-app
 kubectl get nodes
 ```
 
@@ -91,4 +91,3 @@ Enable EKS control-plane logs in the eksctl config. Install the Amazon CloudWatc
 - A test commit triggers Jenkins, pushes all five image tags, and deploys only when approved.
 - CloudWatch receives application and Kubernetes logs.
 - No credentials, secrets, kubeconfig files, or generated build artifacts are committed.
-
