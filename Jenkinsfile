@@ -22,14 +22,6 @@ pipeline {
         sh 'helm lint infra/helm/streaming-app'
       }
     }
-    stage('Build Frontend') {
-      steps {
-        dir('frontend') {
-          sh 'npm ci'
-          sh 'npm run build'
-        }
-      }
-    }
     stage('Build Images') {
       steps {
         sh "docker build -t ${params.ECR_REGISTRY}/streaming-auth:${env.IMAGE_TAG} backend/authService"
