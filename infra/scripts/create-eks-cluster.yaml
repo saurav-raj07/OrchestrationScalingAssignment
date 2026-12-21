@@ -14,7 +14,6 @@ managedNodeGroups:
     iam:
       withAddonPolicies:
         cloudWatch: true
-        ecr: true
 cloudWatch:
   clusterLogging:
     enableTypes: [api, audit, authenticator, controllerManager, scheduler]
