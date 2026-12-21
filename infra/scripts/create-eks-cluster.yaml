@@ -6,10 +6,10 @@ metadata:
   version: "1.35"
 managedNodeGroups:
   - name: streaming-workers
-    instanceType: t3.medium
+    instanceType: t3.small
     minSize: 2
     desiredCapacity: 2
-    maxSize: 6
+    maxSize: 3
     volumeSize: 30
     iam:
       withAddonPolicies:
