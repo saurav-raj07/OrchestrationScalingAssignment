@@ -3,7 +3,7 @@ kind: ClusterConfig
 metadata:
   name: streaming-app
   region: ap-southeast-2
-  version: "1.29"
+  version: "1.35"
 managedNodeGroups:
   - name: streaming-workers
     instanceType: t3.medium
