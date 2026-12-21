@@ -20,8 +20,10 @@ echo "Installing Java, download tools, and utilities..."
 # Amazon Linux 2023 already includes curl-minimal, which provides the curl
 # command. Installing the full curl package alongside it causes a package
 # conflict, so do not request curl here.
-dnf install -y java-21-amazon-corretto wget unzip tar gzip git
+dnf install -y java-21-amazon-corretto wget unzip tar gzip git nodejs npm
 java -version
+node --version
+npm --version
 
 echo "Installing Jenkins repository and package..."
 wget -qO /etc/yum.repos.d/jenkins.repo \

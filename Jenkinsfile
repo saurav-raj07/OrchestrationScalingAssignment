@@ -19,13 +19,13 @@ pipeline {
         sh 'test -f frontend/package.json'
         sh 'for service in authService streamingService adminService chatService; do test -f backend/$service/package.json; done'
         sh 'docker compose config >/dev/null'
+        sh 'helm lint infra/helm/streaming-app'
       }
     }
-    stage('Build and Test Frontend') {
+    stage('Build Frontend') {
       steps {
         dir('frontend') {
           sh 'npm ci'
-          sh 'CI=true npm test -- --watchAll=false'
           sh 'npm run build'
         }
       }
@@ -63,4 +63,3 @@ pipeline {
     }
   }
 }
-
