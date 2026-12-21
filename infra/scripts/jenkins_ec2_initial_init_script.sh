@@ -66,6 +66,27 @@ install -o root -g root -m 0755 /tmp/kubectl /usr/local/bin/kubectl
 rm -f /tmp/kubectl
 kubectl version --client
 
+echo "Installing eksctl..."
+case "$(uname -m)" in
+  x86_64)
+    eksctl_arch="amd64"
+    ;;
+  aarch64)
+    eksctl_arch="arm64"
+    ;;
+  *)
+    echo "Unsupported architecture for eksctl: $(uname -m)"
+    exit 1
+    ;;
+esac
+eksctl_platform="$(uname -s)_${eksctl_arch}"
+curl -fsSLo /tmp/eksctl.tar.gz \
+  "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_${eksctl_platform}.tar.gz"
+tar -xzf /tmp/eksctl.tar.gz -C /tmp eksctl
+install -o root -g root -m 0755 /tmp/eksctl /usr/local/bin/eksctl
+rm -f /tmp/eksctl.tar.gz /tmp/eksctl
+eksctl version
+
 echo "Installing Helm..."
 curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 helm version

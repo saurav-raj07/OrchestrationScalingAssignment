@@ -2,7 +2,7 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 metadata:
   name: streaming-app
-  region: ap-south-1
+  region: ap-southeast-2
   version: "1.29"
 managedNodeGroups:
   - name: streaming-workers
@@ -18,4 +18,3 @@ managedNodeGroups:
 cloudWatch:
   clusterLogging:
     enableTypes: [api, audit, authenticator, controllerManager, scheduler]
-
