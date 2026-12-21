@@ -33,6 +33,15 @@ echo "Installing Docker..."
 dnf install -y docker
 systemctl enable --now docker
 
+echo "Installing Docker Compose v2 CLI plugin..."
+docker_compose_plugin_dir=/usr/local/lib/docker/cli-plugins
+mkdir -p "$docker_compose_plugin_dir"
+curl -fsSL \
+  https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 \
+  -o "$docker_compose_plugin_dir/docker-compose"
+chmod 0755 "$docker_compose_plugin_dir/docker-compose"
+docker compose version
+
 echo "Allowing ec2-user and jenkins to access Docker..."
 groupadd -f docker
 usermod -aG docker ec2-user
@@ -81,3 +90,4 @@ echo
 echo "Important: log out and reconnect before testing Docker as ec2-user."
 echo "Then run: docker ps"
 echo "For Jenkins Docker access, verify with: sudo -u jenkins docker ps"
+echo "For Jenkins Compose access, verify with: sudo -u jenkins docker compose version"
