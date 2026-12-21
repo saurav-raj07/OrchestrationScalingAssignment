@@ -1,0 +1,71 @@
+namespace: streaming-app
+imagePullPolicy: IfNotPresent
+imagePullSecrets: []
+
+images:
+  auth:
+    repository: REPLACE_WITH_AWS_ACCOUNT.dkr.ecr.REPLACE_WITH_AWS_REGION.amazonaws.com/streaming-auth
+    tag: latest
+  streaming:
+    repository: REPLACE_WITH_AWS_ACCOUNT.dkr.ecr.REPLACE_WITH_AWS_REGION.amazonaws.com/streaming-streaming
+    tag: latest
+  admin:
+    repository: REPLACE_WITH_AWS_ACCOUNT.dkr.ecr.REPLACE_WITH_AWS_REGION.amazonaws.com/streaming-admin
+    tag: latest
+  chat:
+    repository: REPLACE_WITH_AWS_ACCOUNT.dkr.ecr.REPLACE_WITH_AWS_REGION.amazonaws.com/streaming-chat
+    tag: latest
+  frontend:
+    repository: REPLACE_WITH_AWS_ACCOUNT.dkr.ecr.REPLACE_WITH_AWS_REGION.amazonaws.com/streaming-frontend
+    tag: latest
+
+serviceAccount:
+  create: true
+  name: streaming-app
+
+global:
+  mongoDatabase: streamingapp
+  jwtSecret: change-me-in-helm-values-or-use-an-external-secret
+  clientUrl: http://streaming-app.local
+  awsRegion: ap-south-1
+  awsS3Bucket: ""
+  awsCdnUrl: ""
+
+services:
+  auth:
+    port: 3001
+    replicas: 2
+    resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 500m, memory: 512Mi } }
+  streaming:
+    port: 3002
+    replicas: 2
+    resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 500m, memory: 512Mi } }
+  admin:
+    port: 3003
+    replicas: 2
+    resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 500m, memory: 512Mi } }
+  chat:
+    port: 3004
+    replicas: 2
+    resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 500m, memory: 512Mi } }
+  frontend:
+    port: 80
+    replicas: 2
+    resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { cpu: 250m, memory: 256Mi } }
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+mongodb:
+  image: mongo:6
+  storage: 10Gi
+
+ingress:
+  enabled: false
+  className: alb
+  host: streaming-app.example.com
+  annotations: {}
+

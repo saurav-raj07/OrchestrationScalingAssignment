@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "streaming-app.fullname" . }}-secret
+  namespace: {{ .Values.namespace }}
+type: Opaque
+stringData:
+  JWT_SECRET: {{ .Values.global.jwtSecret | quote }}
+  AWS_ACCESS_KEY_ID: {{ .Values.awsAccessKeyId | default "" | quote }}
+  AWS_SECRET_ACCESS_KEY: {{ .Values.awsSecretAccessKey | default "" | quote }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "streaming-app.fullname" . }}-config
+  namespace: {{ .Values.namespace }}
+data:
+  MONGO_URI: mongodb://{{ include "streaming-app.fullname" . }}-mongo:27017/{{ .Values.global.mongoDatabase }}
+  CLIENT_URLS: {{ .Values.global.clientUrl | quote }}
+  AWS_REGION: {{ .Values.global.awsRegion | quote }}
+  AWS_S3_BUCKET: {{ .Values.global.awsS3Bucket | quote }}
+  AWS_CDN_URL: {{ .Values.global.awsCdnUrl | quote }}
+

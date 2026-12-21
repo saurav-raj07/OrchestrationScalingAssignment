@@ -1,0 +1,21 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: streaming-app
+  region: ap-south-1
+  version: "1.29"
+managedNodeGroups:
+  - name: streaming-workers
+    instanceType: t3.medium
+    minSize: 2
+    desiredCapacity: 2
+    maxSize: 6
+    volumeSize: 30
+    iam:
+      withAddonPolicies:
+        cloudWatch: true
+        ecr: true
+cloudWatch:
+  clusterLogging:
+    enableTypes: [api, audit, authenticator, controllerManager, scheduler]
+
