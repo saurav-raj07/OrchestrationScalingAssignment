@@ -18,7 +18,7 @@ pipeline {
         sh 'test -n "$ECR_REGISTRY" || { echo "Set the ECR_REGISTRY parameter"; exit 1; }'
         sh 'test -f frontend/package.json'
         sh 'for service in authService streamingService adminService chatService; do test -f backend/$service/package.json; done'
-        sh 'docker compose config -q'
+        sh 'docker compose config >/dev/null'
       }
     }
     stage('Build and Test Frontend') {
