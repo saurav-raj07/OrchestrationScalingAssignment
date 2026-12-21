@@ -23,6 +23,7 @@ pipeline {
       }
     }
     stage('Build Images') {
+      when { changeset "**" }
       steps {
         sh "docker build -t ${params.ECR_REGISTRY}/streaming-auth:${env.IMAGE_TAG} backend/authService"
         sh "docker build -t ${params.ECR_REGISTRY}/streaming-streaming:${env.IMAGE_TAG} -f backend/streamingService/Dockerfile backend"
@@ -32,6 +33,7 @@ pipeline {
       }
     }
     stage('Push Images') {
+      when { changeset "**" }
       steps {
         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-jenkins']]) {
           sh 'aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"'
