@@ -14,6 +14,10 @@ managedNodeGroups:
     iam:
       withAddonPolicies:
         cloudWatch: true
+addons:
+  - name: aws-ebs-csi-driver
+    wellKnownPolicies:
+      ebsCSIController: true
 cloudWatch:
   clusterLogging:
     enableTypes: [api, audit, authenticator, controllerManager, scheduler]

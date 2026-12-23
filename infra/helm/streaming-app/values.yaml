@@ -62,6 +62,7 @@ autoscaling:
 mongodb:
   image: mongo:6
   storage: 10Gi
+  storageClass: gp3
 
 ingress:
   enabled: false

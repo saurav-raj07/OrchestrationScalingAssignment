@@ -43,7 +43,7 @@ spec:
         name: data
       spec:
         accessModes: [ReadWriteOnce]
+        storageClassName: {{ .Values.mongodb.storageClass | quote }}
         resources:
           requests:
             storage: {{ .Values.mongodb.storage }}
-
