@@ -1,0 +1,13 @@
+aws_region  = "ap-southeast-2"
+project_name = "streaming-app"
+environment  = "dev"
+
+# Generate with: ssh-keygen -t ed25519 -f ~/.ssh/streaming-app-jenkins
+jenkins_public_key = "ssh-ed25519 REPLACE_WITH_YOUR_PUBLIC_KEY"
+
+# Restrict this to your office/home public IP, for example ["203.0.113.10/32"].
+jenkins_ingress_cidr_blocks = ["203.0.113.10/32"]
+
+tags = {
+  Owner = "replace-me"
+}

@@ -233,6 +233,11 @@ managedNodeGroups:
 
 The configuration enables EKS control-plane logging for the API, audit, authenticator, controller manager, and scheduler log types.
 
+The cluster configuration also enables `iam.withOIDC: true` and explicitly
+disables EKS Auto Mode so the managed node-group behavior remains stable. The
+OIDC setting is required by the EBS CSI addon when it creates its IAM-backed
+controller permissions.
+
 I also updated the EKS configuration to include the AWS EBS CSI addon. I added the following storage-related configuration to the Helm chart:
 
 - A configurable `gp3` StorageClass using the `ebs.csi.aws.com` provisioner.
@@ -249,17 +254,7 @@ eksctl create cluster \
   -f infra/scripts/create-eks-cluster.yaml
 ```
 
-The command created the CloudFormation stack and waited for the EKS control plane. I interrupted the command while it was waiting, then ran `eksctl delete cluster`. The stack entered `DELETE_IN_PROGRESS`.
-
-Before starting another creation attempt, I need to wait until deletion is complete and confirm that:
-
-```bash
-aws eks list-clusters --region ap-southeast-2
-```
-
-returns no `streaming-app` cluster. I should not start a second creation while the previous CloudFormation stack still exists.
-
-After cleanup, the intended creation command is:
+The intended creation command is:
 
 ```bash
 eksctl create cluster \
@@ -310,7 +305,7 @@ The frontend pods started successfully, but MongoDB remained `Pending`. The PVC 
 no persistent volumes available for this claim and no storage class is set
 ```
 
-I installed the EBS CSI addon on the existing cluster. The initial addon controller pods entered `CrashLoopBackOff` because the addon did not have the required IAM permissions. I associated the cluster with an IAM OIDC provider, created the `ebs-csi-controller-sa` IAM service account with the managed `AmazonEBSCSIDriverPolicy`, and restarted the controller deployment. The final result was:
+I installed the EBS CSI addon on the existing cluster. The initial addon controller pods entered `CrashLoopBackOff` because the addon did not have the required IAM permissions. I associated the cluster with an IAM OIDC provider, created the `ebs-csi-controller-sa` IAM service account with the managed `AmazonEBSCSIDriverPolicy`, recreated the addon with its IAM role, and verified the controller recovered. The final result was:
 
 ```text
 ebs-csi-controller   6/6 Running
@@ -333,6 +328,7 @@ Completed:
 - Five application images built and pushed to ECR.
 - Frontend build and CI lint issues resolved.
 - Helm chart and Compose configuration validated by Jenkins.
+- EKS cluster created with OIDC enabled and the EBS CSI addon running with the required IAM role.
 - EKS configuration prepared.
 - EKS cluster created and kubeconfig configured.
 - Helm release created in the `streaming-app` namespace.
